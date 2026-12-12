@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OSINT Geolocation Lab</title>
+</head>
+
+<body>
+    <h1>My Geolocation Lab</h1>
+
+    <p>My first investigation project.</p>
+
+    <button onclick="getLocation()">
+        Get My Location
+    </button>
+
+    <p id="result">Waiting for location...</p>
+
+    <script>
+        function getLocation() {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    const mapLink =
+                        "https://www.google.com/maps?q=" +
+                        latitude + "," + longitude;
+
+                    document.getElementById("result").innerHTML =
+                        "Latitude: " + latitude +
+                        "<br>Longitude: " + longitude +
+                        '<br><a href="' + mapLink +
+                        '" target="_blank">View on Google Maps</a>';
+                },
+                function(error) {
+                    document.getElementById("result").textContent =
+                        "Error: " + error.message;
+                }
+            );
+        }
+    </script>
+</body>
+</html>
